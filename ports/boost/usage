@@ -3,38 +3,16 @@ The package boost provides CMake targets:
     find_package(Boost REQUIRED COMPONENTS <component> [...])
     target_link_libraries(main PRIVATE Boost::<component> [...])
 
-    # atomic                   : Boost::atomic
-    # chrono                   : Boost::chrono
-    # container                : Boost::container
-    # context                  : Boost::context
-    # contract                 : Boost::contract
-    # coroutine                : Boost::coroutine
-    # date_time                : Boost::date_time
-    # exception                : Boost::exception
-    # fiber                    : Boost::fiber
-    # filesystem               : Boost::filesystem
-    # graph                    : Boost::graph
-    # headers                  : Boost::headers
-    # iostreams                : Boost::iostreams
-    # json                     : Boost::json
-    # locale                   : Boost::locale
-    # log                      : Boost::log
-    # math                     : Boost::math
-    # nowide                   : Boost::nowide
-    # program_options          : Boost::program_options
-    # random                   : Boost::random
-    # regex                    : Boost::regex
-    # serialization            : Boost::serialization
-    # stacktrace_noop          : Boost::stacktrace_noop
-    # stacktrace_basic         : Boost::stacktrace_basic
-    # stacktrace_backtrace     : Boost::stacktrace_backtrace
-    # stacktrace_addr2line     : Boost::stacktrace_addr2line
-    # stacktrace_windbg        : Boost::stacktrace_windbg
-    # stacktrace_windbg_cached : Boost::stacktrace_windbg_cached
-    # system                   : Boost::system
-    # thread                   : Boost::thread
-    # timer                    : Boost::timer
-    # type_erasure             : Boost::type_erasure
-    # unit_test_framework      : Boost::unit_test_framework
-    # url                      : Boost::url
-    # wave                     : Boost::wave
+    # Boost::headers
+    # Boost::container
+    # Boost::filesystem
+    # Boost::json
+    # Boost::nowide
+    # Boost::process
+    # Boost::program_options
+    # Boost::random
+    # Boost::regex
+    # Boost::serialization
+    # Boost::system
+    # Boost::thread
+    # Boost::url

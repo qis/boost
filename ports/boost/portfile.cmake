@@ -1,51 +1,18 @@
 # Parse boost version.
-set(BOOST_VERSION 1.74.0)
+set(BOOST_VERSION 1.88.0)
 
 string(REPLACE "." "_" BOOST_VERSION_NAME ${BOOST_VERSION})
 
 vcpkg_download_distfile(ARCHIVE
-  URLS "https://dl.bintray.com/boostorg/release/${BOOST_VERSION}/source/boost_${BOOST_VERSION_NAME}.7z"
   FILENAME "boost_${BOOST_VERSION_NAME}.7z"
-  SHA512 a2c3524235479f8a56dba154114962df50293d87304a8943f3c8755408f2ca380c90aff6fa1ef0aeefb927046db7b8e5dba5c7b19f493ee6799ad74f423d402e
+  URLS "https://archives.boost.io/release/${BOOST_VERSION}/source/boost_${BOOST_VERSION_NAME}.7z"
+  SHA512 3bb4a390d0d71e0d2c4173d53eb5b5ae2501835ec436ea30671c7c06ffc53c65cd6dfc954ee2fe42ed3a2692183e4e13ced8617e236ee93290cd9c1f43cea7c5
 )
 
 vcpkg_extract_source_archive_ex(
   OUT_SOURCE_PATH SOURCE_PATH
   ARCHIVE ${ARCHIVE}
   REF "${BOOST_VERSION}")
-
-vcpkg_from_github(
-  OUT_SOURCE_PATH SOURCE_PATH_JSON
-  REPO CPPAlliance/json
-  REF fc7b1c6fd229e884df09fd45c64c6102d2aa129b
-  SHA512 59c4530e8338909a741cc5f8c2ddb7026ae1d444916b3866403ab8fc94e60dcdcfc85f47529ecf3a32e579e6309665402b4d32a6172c6b05b41152e378f0b94c
-  HEAD_REF develop)
-
-if(NOT EXISTS ${SOURCE_PATH}/libs/json)
-  file(COPY ${SOURCE_PATH_JSON}/ DESTINATION ${SOURCE_PATH}/libs/json)
-endif()
-
-vcpkg_from_github(
-  OUT_SOURCE_PATH SOURCE_PATH_URL
-  REPO CPPAlliance/url
-  REF a56ae0df6d3078319755fbaa67822b4fa7fd352b
-  SHA512 1f59c16998949f756789b1008d98c93407cb84703b8593fb67a12031a4a298c714168c481b91467b389d3b04e56279aabe7faaf0301733fd48154f35cb410f15
-  HEAD_REF develop)
-
-if(NOT EXISTS ${SOURCE_PATH}/libs/url)
-  file(COPY ${SOURCE_PATH_URL}/ DESTINATION ${SOURCE_PATH}/libs/url)
-endif()
-
-vcpkg_from_github(
-  OUT_SOURCE_PATH SOURCE_PATH_DESCRIBE
-  REPO pdimov/describe
-  REF 8f575ae5ddb295d17206e5d38cc7704f36da8372
-  SHA512 41ba5ed69542ecb3eb033c67ce9917a1b86573b7c5697ea393e02bc92d1aca1838c3bbc6686feb8a2793f82668e2f9fed1aa2d6ad978d8b321f0cb6321adc549
-  HEAD_REF develop)
-
-if(NOT EXISTS ${SOURCE_PATH}/libs/describe)
-  file(COPY ${SOURCE_PATH_DESCRIBE}/ DESTINATION ${SOURCE_PATH}/libs/describe)
-endif()
 
 set(WITH_BZIP2 OFF)
 if(bzip2 IN_LIST FEATURES)
@@ -161,21 +128,21 @@ file(RENAME
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/share/boost/Boost-${BOOST_VERSION}")
 
 # Patch debug config files.
-file(GLOB DEBUG_CMAKE_FILES ${CURRENT_PACKAGES_DIR}/debug/share/boost/*/*-variant*.cmake)
-if(DEBUG_CMAKE_FILES)
-  foreach(name ${DEBUG_CMAKE_FILES})
-    file(READ "${name}" data)
-    string(REPLACE "$\{_BOOST_LIBDIR}" "$\{_BOOST_LIBDIR_DEBUG}" data "${data}")
-    string(PREPEND data "get_filename_component(_BOOST_LIBDIR_DEBUG \"$\{_BOOST_LIBDIR}/../debug/lib\" ABSOLUTE)\n\n")
-    string(APPEND data "\n\nunset(_BOOST_LIBDIR_DEBUG)")
-    get_filename_component(dirname ${name} DIRECTORY)
-    get_filename_component(dirname ${dirname} NAME)
-    get_filename_component(name ${name} NAME_WLE)
-    file(WRITE "${CURRENT_PACKAGES_DIR}/share/boost/${dirname}/${name}-debug.cmake" "${data}")
-  endforeach()
-else()
-  message(FATAL_ERROR "Could not find CMake config files.")
-endif()
+# file(GLOB DEBUG_CMAKE_FILES ${CURRENT_PACKAGES_DIR}/debug/share/boost/*/*-variant*.cmake)
+# if(DEBUG_CMAKE_FILES)
+#   foreach(name ${DEBUG_CMAKE_FILES})
+#     file(READ "${name}" data)
+#     string(REPLACE "$\{_BOOST_LIBDIR}" "$\{_BOOST_LIBDIR_DEBUG}" data "${data}")
+#     string(PREPEND data "get_filename_component(_BOOST_LIBDIR_DEBUG \"$\{_BOOST_LIBDIR}/../debug/lib\" ABSOLUTE)\n\n")
+#     string(APPEND data "\n\nunset(_BOOST_LIBDIR_DEBUG)")
+#     get_filename_component(dirname ${name} DIRECTORY)
+#     get_filename_component(dirname ${dirname} NAME)
+#     get_filename_component(name ${name} NAME_WLE)
+#     file(WRITE "${CURRENT_PACKAGES_DIR}/share/boost/${dirname}/${name}-debug.cmake" "${data}")
+#   endforeach()
+# else()
+#   message(FATAL_ERROR "Could not find CMake config files.")
+# endif()
 
 file(REMOVE_RECURSE ${CURRENT_PACKAGES_DIR}/debug/include)
 file(REMOVE_RECURSE ${CURRENT_PACKAGES_DIR}/debug/share)

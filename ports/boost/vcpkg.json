@@ -1,0 +1,40 @@
+{
+  "name": "boost",
+  "version": "1.88.0",
+  "description": "Peer-reviewed portable C++ source libraries",
+  "homepage": "https://boost.org",
+  "license": "BSL-1.0",
+  "dependencies": [],
+  "default-features": [
+    "bzip2",
+    "lzma",
+    "zlib",
+    "zstd"
+  ],
+  "features": {
+    "bzip2": {
+      "description": "Build with bzip2 support",
+      "dependencies": [
+        "bzip2"
+      ]
+    },
+    "lzma": {
+      "description": "Build with lzma support",
+      "dependencies": [
+        "liblzma"
+      ]
+    },
+    "zlib": {
+      "description": "Build with zlib support",
+      "dependencies": [
+        "zlib"
+      ]
+    },
+    "zstd": {
+      "description": "Build with zstd support",
+      "dependencies": [
+        "zstd"
+      ]
+    }
+  }
+}
